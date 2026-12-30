@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Dom Corte — Corte, Barba e Estilo</title>
+<meta name="description" content="Barbearia Dom Corte: corte, barba, combo e pigmentação em ambiente premium. Agende pelo WhatsApp.">
+<style>
+  :root{
+    --preto:#0d0b09;
+    --preto2:#141110;
+    --painel:#1b1713;
+    --madeira:#8a5a33;
+    --dourado:#c9a45c;
+    --dourado-claro:#e6cd8f;
+    --texto:#f0e9dc;
+    --suave:#a79c8a;
+    --linha:rgba(201,164,92,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Arial,Helvetica,sans-serif;
+    background:var(--preto);
+    color:var(--texto);
+    line-height:1.6;
+    overflow-x:hidden;
+    max-width:100%;
+  }
+  img{max-width:100%;display:block}
+  .serif{font-family:Georgia,'Times New Roman',serif}
+
+  /* ---------- HERO tela cheia ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    background:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(to bottom, rgba(13,11,9,.5) 0%, rgba(13,11,9,.15) 40%, rgba(13,11,9,.9) 78%, var(--preto) 100%);
+  }
+  .hero .marca{
+    position:absolute;top:0;left:0;right:0;z-index:2;
+    padding:20px 22px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .monograma{
+    width:46px;height:46px;flex:0 0 46px;border-radius:50%;
+    border:1px solid var(--dourado);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:19px;color:var(--dourado-claro);
+    background:rgba(13,11,9,.5);
+  }
+  .marca .nome{font-family:Georgia,serif;font-size:18px;letter-spacing:2px;text-transform:uppercase}
+  .marca .nome small{display:block;font-family:'Segoe UI',Arial,sans-serif;font-size:10px;letter-spacing:4px;color:var(--dourado-claro);margin-top:2px}
+  .hero-conteudo{position:relative;z-index:2;padding:0 22px 56px;max-width:620px}
+  .hero .selo{
+    display:inline-block;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--dourado-claro);border:1px solid var(--linha);
+    padding:7px 14px;border-radius:999px;background:rgba(13,11,9,.55);margin-bottom:18px;
+  }
+  .hero h1{font-family:Georgia,serif;font-size:clamp(36px,9.5vw,56px);line-height:1.1;font-weight:500}
+  .hero h1 em{color:var(--dourado-claro);font-style:italic}
+  .hero p{margin-top:16px;font-size:16.5px;color:#ddd3bf;max-width:470px}
+  .hero .acoes{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+  .botao{
+    display:inline-block;text-decoration:none;
+    padding:14px 26px;border-radius:4px;
+    font-size:14px;letter-spacing:1.5px;text-transform:uppercase;transition:.2s;
+  }
+  .botao-dourado{background:var(--dourado);color:#17130a;font-weight:700}
+  .botao-dourado:hover{background:var(--dourado-claro)}
+  .botao-linha{border:1px solid rgba(240,233,220,.5);color:var(--texto)}
+  .botao-linha:hover{border-color:var(--dourado);color:var(--dourado-claro)}
+
+  /* ---------- Seções ---------- */
+  section{padding:64px 22px}
+  .interno{max-width:1020px;margin:0 auto}
+  .rotulo{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--dourado);margin-bottom:12px}
+  h2{font-family:Georgia,serif;font-size:clamp(26px,6.5vw,36px);font-weight:500;line-height:1.25}
+  .traco{width:56px;height:2px;background:var(--dourado);margin:18px 0 22px}
+  .lead{color:var(--suave);font-size:16px;max-width:620px}
+
+  .faixa{background:var(--preto2);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+
+  .grade{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+  @media(min-width:720px){.grade{grid-template-columns:1fr 1fr}}
+  .servico{
+    background:var(--painel);
+    border:1px solid rgba(240,233,220,.07);
+    border-left:3px solid var(--madeira);
+    border-radius:6px;padding:26px 24px;
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .servico .icone{
+    width:52px;height:52px;flex:0 0 52px;border-radius:50%;
+    border:1px solid var(--linha);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:20px;color:var(--dourado-claro);
+    background:rgba(201,164,92,.07);
+  }
+  .servico h3{font-family:Georgia,serif;font-size:20px;font-weight:500;margin-bottom:6px}
+  .servico p{color:var(--suave);font-size:14.5px}
+  .servico .valor{
+    display:inline-block;margin-top:10px;font-size:12px;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--dourado-claro);
+  }
+
+  .sobre{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+  @media(min-width:820px){.sobre{grid-template-columns:.95fr 1.05fr}}
+  .sobre img{border-radius:6px;width:100%;height:100%;object-fit:cover;min-height:260px}
+  .sobre p{color:var(--suave);margin-bottom:14px;font-size:16px}
+  .sobre p strong{color:var(--texto)}
+
+  .galeria{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  @media(min-width:720px){.galeria{grid-template-columns:repeat(3,1fr)}}
+  .galeria img{border-radius:6px;width:100%;height:190px;object-fit:cover}
+  @media(min-width:720px){.galeria img{height:230px}}
+
+  .horarios{background:var(--painel);border:1px solid rgba(240,233,220,.07);border-radius:6px;padding:28px 24px;max-width:560px}
+  .horarios table{width:100%;border-collapse:collapse;font-size:15.5px}
+  .horarios td{padding:11px 4px;border-bottom:1px solid rgba(240,233,220,.08)}
+  .horarios tr:last-child td{border-bottom:none}
+  .horarios td:last-child{text-align:right;color:var(--dourado-claro)}
+  .horarios .fechado{color:#b06a5a !important}
+
+  .contato-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:720px){.contato-grid{grid-template-columns:1fr 1fr}}
+  .info{background:var(--painel);border:1px solid rgba(240,233,220,.07);border-radius:6px;padding:26px 24px}
+  .info h3{font-family:Georgia,serif;font-size:17px;font-weight:500;margin-bottom:6px;color:var(--dourado-claro)}
+  .info p{color:var(--suave);font-size:15px}
+
+  footer.site{
+    padding:34px 22px 96px;text-align:center;
+    border-top:1px solid var(--linha);color:var(--suave);font-size:13.5px;
+  }
+  footer.site .nome{font-family:Georgia,serif;font-size:17px;letter-spacing:2px;color:var(--texto);text-transform:uppercase;margin-bottom:6px}
+
+  /* ---------- Bolinha flutuante de WhatsApp (única) ---------- */
+  .whats-flutuante{
+    position:fixed;right:18px;bottom:18px;z-index:50;
+    width:58px;height:58px;border-radius:50%;
+    background:#25d366;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.5);
+    text-decoration:none;
+  }
+  .whats-flutuante svg{width:30px;height:30px;fill:#fff}
+  .whats-flutuante:active{transform:scale(.95)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="marca">
+    <div class="monograma">DC</div>
+    <div class="nome">Dom Corte<small>Barbearia</small></div>
+  </div>
+  <div class="hero-conteudo">
+    <span class="selo">Barbearia Premium</span>
+    <h1>Seu estilo levado <em>a sério</em>, do corte à barba</h1>
+    <p>Ambiente pensado para você relaxar: atendimento com hora marcada, acabamento impecável e aquele capricho que faz diferença.</p>
+    <div class="acoes">
+      <a class="botao botao-dourado" href="#contato">Agendar horário</a>
+      <a class="botao botao-linha" href="#servicos">Ver serviços</a>
+    </div>
+  </div>
+</header>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="interno">
+    <div class="rotulo">Serviços</div>
+    <h2>O que a gente faz por você</h2>
+    <div class="traco"></div>
+    <div class="grade">
+      <article class="servico">
+        <div class="icone">✦</div>
+        <div>
+          <h3>Corte</h3>
+          <p>Degradê, social, tesoura ou máquina — o corte ideal para o seu estilo, com acabamento na navalha e finalização completa.</p>
+          <span class="valor">Valor: consulte</span>
+        </div>
+      </article>
+      <article class="servico">
+        <div class="icone">✧</div>
+        <div>
+          <h3>Barba</h3>
+          <p>Barboterapia com toalha quente, navalha e produtos premium para um barbear preciso, sem irritar a pele.</p>
+          <span class="valor">Valor: consulte</span>
+        </div>
+      </article>
+      <article class="servico">
+        <div class="icone">★</div>
+        <div>
+          <h3>Combo Corte + Barba</h3>
+          <p>O ritual completo da casa: corte e barba na mesma sessão, para você sair daqui renovado de ponta a ponta.</p>
+          <span class="valor">Valor: consulte</span>
+        </div>
+      </article>
+      <article class="servico">
+        <div class="icone">◆</div>
+        <div>
+          <h3>Pigmentação</h3>
+          <p>Correção de falhas e realce do contorno do corte e da barba, com resultado natural e acabamento alinhado.</p>
+          <span class="valor">Valor: consulte</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="faixa">
+  <div class="interno sobre">
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop" alt="Barbeiro trabalhando em cliente">
+    <div>
+      <div class="rotulo">A casa</div>
+      <h2>Tradição de barbearia, padrão premium</h2>
+      <div class="traco"></div>
+      <p>A <strong>Barbearia Dom Corte</strong> nasceu para resgatar o ritual clássico da barbearia: cadeira confortável, boa conversa e um profissional que entende do seu estilo.</p>
+      <p>Trabalhamos com <strong>hora marcada</strong> para você não perder tempo esperando, e cada atendimento é feito sem pressa, com produtos de qualidade e acabamento detalhado.</p>
+      <p>Aqui, você não faz só um corte — você sai pronto para qualquer ocasião.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section>
+  <div class="interno">
+    <div class="rotulo">Galeria</div>
+    <h2>Um pouco do nosso trabalho</h2>
+    <div class="traco"></div>
+    <div class="galeria">
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=900&auto=format&fit=crop" alt="Barba sendo aparada com navalha">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=900&auto=format&fit=crop" alt="Ferramentas clássicas de barbearia">
+      <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=900&auto=format&fit=crop" alt="Corte de cabelo em andamento">
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS + CONTATO -->
+<section class="faixa">
+  <div class="interno">
+    <div class="rotulo">Horários</div>
+    <h2>Quando atendemos</h2>
+    <div class="traco"></div>
+    <div class="horarios">
+      <table>
+        <tr><td>Segunda a sexta</td><td>9h às 19h</td></tr>
+        <tr><td>Sábado</td><td>8h às 18h</td></tr>
+        <tr><td>Domingo</td><td class="fechado">Fechado</td></tr>
+      </table>
+    </div>
+
+    <div id="contato" style="margin-top:48px">
+      <div class="rotulo">Contato</div>
+      <h2>Agende seu horário</h2>
+      <div class="traco"></div>
+      <p class="lead" style="margin-bottom:26px">Chame no WhatsApp tocando na bolinha verde aqui da página: a gente confirma seu horário em poucos minutos.</p>
+      <div class="contato-grid">
+        <div class="info">
+          <h3>Endereço</h3>
+          <p>Rua das Palmeiras, 123 — Centro<br>Endereço modelo para demonstração</p>
+        </div>
+        <div class="info">
+          <h3>Atendimento</h3>
+          <p>Com hora marcada pelo WhatsApp<br>Encaixes conforme disponibilidade do dia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="nome">Barbearia Dom Corte</div>
+  Corte · Barba · Combo · Pigmentação<br>
+  © Barbearia Dom Corte — Todos os direitos reservados.
+</footer>
+
+<!-- ÚNICO botão de WhatsApp: bolinha flutuante -->
+<a class="whats-flutuante" href="https://wa.me/5569992826272?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.7 1.2 1.6 2.1 2.8 2.7.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+
+</body>
+</html>
